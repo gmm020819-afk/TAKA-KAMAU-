@@ -1,0 +1,89 @@
+:root{
+--p:#172554;
+--p2:#2563eb;
+--a:#06b6d4;
+--a2:#14b8a6;
+--g:#16a34a;
+--o:#f59e0b;
+--r:#dc2626;
+--bg:#f4f7fb;
+--card:#ffffff;
+--t:#172033;
+--m:#64748b;
+--b:#e2e8f0;
+--sh:0 10px 28px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}html,body{min-height:100%;background:#eceff1}body{font-family:"Noto Sans Bengali",Arial,sans-serif;color:var(--text)}button,input,textarea,select{font:inherit}button{border:0;cursor:pointer}.hidden{display:none!important}
+.app{width:100%;max-width:680px;margin:auto;min-height:100vh;background:var(--cream);box-shadow:0 0 35px #0001;position:relative;padding-bottom:82px}
+
+/* =========================================================
+   GLOBAL PREMIUM LOADING ANIMATION (PRELOADER)
+   ========================================================= */
+#pageLoader{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  background:radial-gradient(ellipse at 20% 20%,#261b55,transparent 50%),
+             radial-gradient(ellipse at 85% 80%,#45143f,transparent 50%),
+             #080713;
+  transition:opacity .45s ease, visibility .45s ease;
+}
+#pageLoader.fade-out{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.loader-ring-wrap{
+  position:relative;
+  width:78px;
+  height:78px;
+  display:grid;
+  place-items:center;
+}
+.loader-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:3px solid transparent;
+  border-top-color:#8b5cf6;
+  border-right-color:#ec4899;
+  animation:loaderSpin 1s linear infinite;
+}
+.loader-ring:nth-child(2){
+  inset:9px;
+  border-top-color:#38bdf8;
+  border-left-color:#a855f7;
+  border-right-color:transparent;
+  animation:loaderSpin 1.3s linear infinite reverse;
+}
+.loader-core{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#7548ed,#e348a6);
+  display:grid;
+  place-items:center;
+  box-shadow:0 0 24px rgba(139,92,246,.65);
+  animation:loaderPulse 1.5s ease-in-out infinite;
+}
+.loader-core svg{width:20px;height:20px;stroke:#fff}
+.loader-text{
+  font-family:"Inter","Noto Sans Bengali",sans-serif;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,#b9a1ff,#f58bd2,#71c9ff);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:novaTextShine 2.5s linear infinite;
+}
+@keyframes loaderSpin{to{transform:rotate(360deg)}}
+@keyframes loaderPulse{0%,100%{transform:scale(.92)}50%{transform:scale(1.08)}}
+

@@ -1,0 +1,342 @@
+/* =========================================================
+   NEW ULTRA EXPERIENCE AUTH UI (SCOPED TO #auth)
+   ========================================================= */
+#auth{
+  position:relative;
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px 15px;
+  overflow-x:hidden;
+  background:#080713;
+  color:#fff;
+  font-family:"Inter","Noto Sans Bengali",sans-serif;
+  perspective:1200px;
+  z-index:1;
+}
+#auth .nova-bg{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:-5;
+  background:
+    radial-gradient(ellipse at 15% 15%,#261b55,transparent 45%),
+    radial-gradient(ellipse at 90% 85%,#45143f,transparent 45%),
+    #080713;
+}
+#auth .nova-grid{
+  position:absolute;
+  inset:0;
+  opacity:.12;
+  background-image:
+    linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);
+  background-size:45px 45px;
+  mask-image:linear-gradient(to bottom,#000,transparent);
+}
+#auth .nova-orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.45;
+  animation:novaOrbMove 13s ease-in-out infinite alternate;
+}
+#auth .nova-orb1{width:400px;height:400px;background:#7045ff;top:-180px;left:-150px}
+#auth .nova-orb2{width:380px;height:380px;background:#ec319e;bottom:-180px;right:-120px;animation-delay:-5s}
+#auth .nova-orb3{width:250px;height:250px;background:#148dff;top:35%;right:5%;animation-delay:-8s}
+#auth .nova-orb4{width:180px;height:180px;background:#a855f7;bottom:15%;left:5%;animation-delay:-3s}
+@keyframes novaOrbMove{
+  0%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(60px,-40px) scale(1.2)}
+  100%{transform:translate(-35px,60px) scale(.9)}
+}
+#auth #novaParticles{position:absolute;inset:0;overflow:hidden}
+#auth .nova-particle{
+  position:absolute;
+  bottom:-15px;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 10px #c4b5fd;
+  animation:novaParticleRise linear infinite;
+}
+@keyframes novaParticleRise{
+  0%{transform:translate3d(0,0,0) scale(.5);opacity:0}
+  15%{opacity:.8}
+  80%{opacity:.5}
+  100%{transform:translate3d(50px,-110vh,0) scale(1.5);opacity:0}
+}
+#auth .nova-card{
+  width:100%;
+  max-width:445px;
+  position:relative;
+  padding:38px 34px 30px;
+  border-radius:28px;
+  background:rgba(17,17,39,.82);
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  box-shadow:0 35px 100px rgba(0,0,0,.55),0 0 45px rgba(139,92,246,.13),inset 0 1px rgba(255,255,255,.1);
+  transform-style:preserve-3d;
+  animation:novaCardEnter 1s cubic-bezier(.16,1,.3,1) both;
+  isolation:isolate;
+}
+@keyframes novaCardEnter{
+  from{opacity:0;transform:translateY(60px) scale(.88) rotateX(12deg);filter:blur(12px)}
+  to{opacity:1;transform:translateY(0) scale(1) rotateX(0);filter:blur(0)}
+}
+#auth .nova-card::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  padding:1.5px;
+  background:linear-gradient(120deg,#8b5cf6,transparent 20%,#ec4899 40%,#38bdf8 60%,transparent 80%,#8b5cf6);
+  background-size:300% 300%;
+  animation:novaNeonBorder 6s linear infinite;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+  z-index:5;
+}
+@keyframes novaNeonBorder{
+  0%{background-position:0% 50%}
+  100%{background-position:300% 50%}
+}
+#auth .nova-card::after{
+  content:"";
+  position:absolute;
+  top:-120%;
+  left:-70%;
+  width:55%;
+  height:340%;
+  transform:rotate(25deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.035),rgba(196,181,253,.11),transparent);
+  animation:novaLaser 9s ease-in-out infinite;
+  pointer-events:none;
+  z-index:0;
+}
+@keyframes novaLaser{
+  0%,15%{left:-80%}
+  65%,100%{left:160%}
+}
+#auth .nova-card>*{position:relative;z-index:2}
+#auth .nova-logo{
+  width:61px;
+  height:61px;
+  margin:0 auto 20px;
+  display:grid;
+  place-items:center;
+  border-radius:20px;
+  position:relative;
+  background:linear-gradient(135deg,#7548ed,#e348a6);
+  box-shadow:0 0 25px #8b5cf677,0 0 60px #8b5cf633;
+  animation:novaLogoFloat 4s ease-in-out infinite;
+}
+#auth .nova-logo svg{width:31px;height:31px;filter:drop-shadow(0 0 8px white)}
+#auth .nova-logo::before,#auth .nova-logo::after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border:1px solid #b69aff88;
+  border-radius:24px;
+  animation:novaLogoRing 3s ease-out infinite;
+}
+#auth .nova-logo::after{animation-delay:1.5s}
+@keyframes novaLogoRing{
+  0%{transform:scale(.9);opacity:.8}
+  100%{transform:scale(1.55);opacity:0}
+}
+@keyframes novaLogoFloat{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-7px) rotate(5deg)}
+}
+#auth .nova-heading{text-align:center;margin-bottom:26px}
+#auth .nova-heading h1{font-size:27px;font-weight:900;letter-spacing:-1px;color:#fff;animation:novaTitleIn .8s ease both}
+#auth .nova-heading h1 span{
+  background:linear-gradient(90deg,#b9a1ff,#f58bd2,#71c9ff);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:novaTextShine 4s linear infinite;
+}
+@keyframes novaTextShine{to{background-position:200% center}}
+#auth .nova-heading p{margin-top:8px;color:#9294b1;font-size:12px;line-height:1.6}
+@keyframes novaTitleIn{
+  from{opacity:0;transform:translateY(20px);filter:blur(8px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+#auth .nova-tabs{
+  display:flex;
+  gap:5px;
+  padding:5px;
+  border-radius:14px;
+  background:rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.07);
+  margin-bottom:24px;
+}
+#auth .nova-tab{
+  flex:1;
+  padding:12px 5px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:#999bb6;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.35s;
+}
+#auth .nova-tab.active{
+  color:#fff;
+  background:linear-gradient(110deg,#7548ed,#b94ac0);
+  box-shadow:0 5px 22px #9b4de955;
+}
+#auth .nova-form{display:block;animation:novaFormEnter .55s cubic-bezier(.16,1,.3,1)}
+#auth .nova-form.hidden{display:none!important}
+@keyframes novaFormEnter{
+  0%{opacity:0;transform:perspective(800px) rotateX(-13deg) translateY(15px)}
+  100%{opacity:1;transform:perspective(800px) rotateX(0) translateY(0)}
+}
+#auth .nova-field{margin-bottom:16px}
+#auth .nova-field label{display:block;color:#deddf0;font-size:12px;font-weight:600;margin-bottom:8px}
+#auth .nova-input-wrap{
+  width:100%;
+  height:52px;
+  position:relative;
+  border-radius:13px;
+  background:#101126;
+  isolation:isolate;
+  transition:transform .3s,filter .3s;
+}
+#auth .nova-input-wrap::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:1.5px;
+  border-radius:13px;
+  background:linear-gradient(100deg,#8b5cf6,#ec4899,#38bdf8,#8b5cf6);
+  background-size:300% 100%;
+  opacity:0;
+  transition:opacity .3s;
+  z-index:-1;
+}
+#auth .nova-input-wrap:focus-within{
+  transform:translateY(-2px);
+  filter:drop-shadow(0 0 13px #9c5cff55);
+}
+#auth .nova-input-wrap:focus-within::before{
+  opacity:1;
+  animation:novaBorderMove 2s linear infinite;
+}
+@keyframes novaBorderMove{to{background-position:300% 0}}
+#auth .nova-input-wrap input{
+  width:100%;
+  height:100%;
+  padding:0 45px;
+  border-radius:13px;
+  border:1px solid rgba(255,255,255,.1);
+  outline:none;
+  background:#101126;
+  color:#fff;
+  font-family:inherit;
+  font-size:13px;
+  transition:.3s;
+}
+#auth .nova-input-wrap input::placeholder{color:#666984}
+#auth .nova-input-wrap input:focus{border-color:transparent;box-shadow:none}
+#auth .nova-field-icon{
+  position:absolute;
+  width:18px;
+  height:18px;
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#8588aa;
+  pointer-events:none;
+  transition:.3s;
+}
+#auth .nova-input-wrap:focus-within .nova-field-icon{
+  color:#c4a5ff;
+  transform:translateY(-50%) scale(1.15);
+  filter:drop-shadow(0 0 5px #b58cff);
+}
+#auth .nova-eye-btn{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  border:0;
+  background:transparent;
+  color:#888ba9;
+  cursor:pointer;
+}
+#auth .nova-eye-btn svg{width:19px;height:19px}
+#auth .nova-eye-btn:active{color:#d5b8ff}
+#auth .nova-strength{display:flex;gap:5px;margin-top:8px}
+#auth .nova-strength span{flex:1;height:4px;border-radius:20px;background:#303149;transition:background .35s,transform .35s}
+#auth .nova-strength-text{color:#8588a5;font-size:10px;margin-top:6px}
+#auth .nova-submit{
+  width:100%;
+  height:54px;
+  border:0;
+  border-radius:13px;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  color:#fff;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:.3px;
+  background:linear-gradient(100deg,#7448ed,#bd42bd,#ed4e9d,#7448ed);
+  background-size:300% 100%;
+  box-shadow:0 8px 28px #984bdb55;
+  animation:novaButtonGradient 6s linear infinite;
+  transition:transform .2s,box-shadow .3s;
+  margin-top:6px;
+}
+@keyframes novaButtonGradient{
+  0%{background-position:0% 50%}
+  100%{background-position:300% 50%}
+}
+#auth .nova-submit:hover{box-shadow:0 10px 40px #b54cde88;transform:translateY(-2px)}
+#auth .nova-submit:active{transform:scale(.97)}
+#auth .nova-submit.loading{opacity:.85;pointer-events:none}
+#auth .nova-spinner{
+  display:none;
+  width:18px;
+  height:18px;
+  border:2px solid #ffffff55;
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:loaderSpin .7s linear infinite;
+  vertical-align:middle;
+  margin-right:8px;
+}
+#auth .nova-submit.loading .nova-spinner{display:inline-block}
+#auth .nova-footer{
+  margin-top:22px;
+  text-align:center;
+  color:#747794;
+  font-size:10px;
+  letter-spacing:.3px;
+}
+#auth .nova-footer strong{color:#c8a6ff}
+@media(max-width:480px){
+  #auth{padding:15px 12px}
+  #auth .nova-card{padding:30px 22px 24px;border-radius:23px}
+  #auth .nova-heading h1{font-size:24px}
+  #auth .nova-logo{width:55px;height:55px}
+}
+@keyframes novaRipple{to{transform:scale(2.5);opacity:0}}
+
