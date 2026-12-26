@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080713">
+<meta name="description" content="TAKA KAMAU BD">
+<title>taka kamau</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/auth.css">
+<link rel="stylesheet" href="./css/pages.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+</head>
+<body>
+<body>
+
+<!-- PREMIUM FULLSCREEN LOADING OVERLAY -->
+<div id="pageLoader">
+  <div class="loader-ring-wrap">
+    <div class="loader-ring"></div>
+    <div class="loader-ring"></div>
+    <div class="loader-core">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.9">
+        <path d="M12 2l2.7 6.3L21 11l-6.3 2.7L12 20l-2.7-6.3L3 11l6.3-2.7L12 2z"/>
+      </svg>
+    </div>
+  </div>
+  <div class="loader-text">TAKA KAMAU BD</div>
+</div>
+
+<!-- NEW LOGIN & REGISTRATION UI -->
+<div id="auth">
+  <div class="nova-bg">
+    <div class="nova-grid"></div>
+    <div class="nova-orb nova-orb1"></div>
+    <div class="nova-orb nova-orb2"></div>
+    <div class="nova-orb nova-orb3"></div>
+    <div class="nova-orb nova-orb4"></div>
+    <div id="novaParticles"></div>
+  </div>
+
+  <main class="nova-card" id="novaMainCard">
+    <div class="nova-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+        <path d="M12 2l2.7 6.3L21 11l-6.3 2.7L12 20l-2.7-6.3L3 11l6.3-2.7L12 2z"/>
+        <path d="M19 14l1.2 2.8L23 18l-2.8 1.2L19 22l-1.2-2.8L15 18l2.8-1.2L19 14z"/>
+      </svg>
+    </div>
+
+    <div class="nova-heading">
+      <h1>Welcome to <span>TAKA KAMAU B</span></h1>
+      <p>Earn • Task • Referral — নিরাপদে লগইন করুন</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="nova-tabs">
+      <button type="button" id="tabLogin" class="nova-tab active" onclick="showLogin()">লগইন (SIGN IN)</button>
+      <button type="button" id="tabReg" class="nova-tab" onclick="showReg()">নতুন অ্যাকাউন্ট</button>
+    </div>
+
+    <!-- LOGIN BOX -->
+    <div id="loginBox" class="nova-form">
+      <div class="nova-field">
+        <label>মোবাইল নম্বর</label>
+        <div class="nova-input-wrap">
+          <svg class="nova-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="6" y="2" width="12" height="20" rx="3"/>
+            <path d="M11 18h2"/>
+          </svg>
+          <input id="loginPhone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="nova-field">
+        <label>পাসওয়ার্ড</label>
+        <div class="nova-input-wrap">
+          <svg class="nova-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="10" width="16" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+          </svg>
+          <input id="loginPass" type="password" placeholder="আপনার পাসওয়ার্ড দিন" autocomplete="current-password">
+          <button class="nova-eye-btn" type="button" data-eye="loginPass" aria-label="Show password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button id="loginSubmitBtn" class="nova-submit" type="button" onclick="login()">
+        <span class="nova-spinner"></span>
+        <span class="button-text">লগইন করুন →</span>
+      </button>
+    </div>
+
+    <!-- REGISTER BOX -->
+    <div id="regBox" class="nova-form hidden">
+      <div class="nova-field">
+        <label>আপনার নাম</label>
+        <div class="nova-input-wrap">
+          <svg class="nova-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21c0-4 3-7 8-7s8 3 8 7"/>
+          </svg>
+          <input id="regName" type="text" placeholder="আপনার পূর্ণ নাম লিখুন" autocomplete="name">
+        </div>
+      </div>
+
+      <div class="nova-field">
+        <label>মোবাইল নম্বর</label>
+        <div class="nova-input-wrap">
+          <svg class="nova-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="6" y="2" width="12" height="20" rx="3"/>
+            <path d="M11 18h2"/>
+          </svg>
+          <input id="regPhone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="nova-field">
+        <label>পাসওয়ার্ড</label>
+        <div class="nova-input-wrap">
+          <svg class="nova-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="10" width="16" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+          </svg>
+          <input id="regPass" type="password" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" autocomplete="new-password">
+          <button class="nova-eye-btn" type="button" data-eye="regPass" aria-label="Show password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="nova-strength">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <p class="nova-strength-text" id="strengthText">Password strength: Not entered</p>
+      </div>
+
+      <div class="nova-field">
+        <label>Referral Code (ঐচ্ছিক)</label>
+        <div class="nova-input-wrap">
+          <svg class="nova-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7"/>
+          </svg>
+          <input id="regRef" placeholder="Referral code (optional)">
+        </div>
+      </div>
+
+      <button id="regSubmitBtn" class="nova-submit" type="button" onclick="registerUser()">
+        <span class="nova-spinner"></span>
+        <span class="button-text">অ্যাকাউন্ট তৈরি করুন →</span>
+      </button>
+    </div>
+
+    <div class="nova-footer">
+      SECURE EXPERIENCE · <strong>TAKA KAMAU BD</strong>
+    </div>
+  </main>
+</div>
+
+<div id="main" class="app hidden">
+  <section id="homePage" class="page">
+    <header class="header">
+      <div class="greet">
+        <div id="avatar" class="avatar">N</div>
+        <div>
+          <h3 id="homeName">Hi, User</h3>
+          <p>TAKA KAMAU BD-তে স্বাগতম!</p>
+        </div>
+      </div>
+      <div class="ha">
+        <button class="ib" onclick="showLatestNotice()"><i class="fa-regular fa-bell"></i><span class="dot notification-dot"></span></button>
+        <button class="ib" onclick="nav('account')"><i class="fa-regular fa-user"></i></button>
+      </div>
+    </header>
+    <div class="balance">
+      <div class="bl">মোট ব্যালেন্স</div>
+      <div id="balance" class="ba">৳ 0.00</div>
+      <div class="br">
+        <span>আজকের আয় <strong id="today">৳0.00</strong></span>
+        <span>মোট আয় <strong id="total">৳0.00</strong></span>
+      </div>
+    </div>
+    <button class="withdraw" onclick="nav('withdraw')">
+      <span><i class="fa-solid fa-wallet"></i> Withdraw Money</span>
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+    <div id="banner" class="banner">
+      <i class="fa-solid fa-bullhorn"></i>
+      <div>
+        <b id="bannerTitle">TAKA KAMAU BD</b>
+        <p id="bannerText">Admin announcement</p>
+      </div>
+      <button id="bannerActionBtn"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <i class="fa-solid fa-users"></i>
+        <p>রেফার</p>
+        <strong id="refs">0</strong>
+      </div>
+      <div class="stat">
+        <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+        <p>মোট আয়</p>
+        <strong id="homeTotal">0.00</strong>
+      </div>
+    </div>
+    <div class="home-section">
+      <h2>দ্রুত কাজ</h2>
+      <span class="mini">Quick Menu</span>
+    </div>
+    <div class="actions">
+      <button id="quickActionBtn" class="action">
+        <div id="quickIcon" class="ai"><i class="fa-solid fa-list-check"></i></div>
+        <div>
+          <h3 id="quickTitle">কাজ শিখুন ও আয় করুন</h3>
+          <p id="quickDesc">Admin থেকে প্রকাশিত কাজগুলো দেখুন</p>
+        </div>
+        <i class="fa-solid fa-chevron-right arrow"></i>
+      </button>
+      <button id="teamQuickBtn" class="action" onclick="nav('team')">
+        <div id="teamQuickIcon" class="ai"><i class="fa-solid fa-users"></i></div>
+        <div>
+          <h3>Referral Team</h3>
+          <p>আপনার referral network দেখুন</p>
+        </div>
+        <i class="fa-solid fa-chevron-right arrow"></i>
+      </button>
+    </div>
+    <div class="ref">
+      <h2><i class="fa-solid fa-gift"></i> বন্ধুদের আমন্ত্রণ</h2>
+      <p id="refText">আপনার referral link শেয়ার করুন।</p>
+      <div class="reflink">
+        <span id="refLink"></span>
+        <button class="copy" onclick="copyRef()">কপি</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:13px">
+      <b><i class="fa-solid fa-headset"></i> Customer Support</b>
+      <p id="supportText" style="font-size:11px;color:#718096;margin:5px 0 10px">Support information</p>
+      <button class="btn primary" onclick="openSupport()">সাপোর্টে যোগাযোগ</button>
+    </div>
+  </section>
+
+  <section id="tasksPage" class="page hidden">
+    <div class="pageTitle">
+      <h2>Tasks</h2>
+      <button class="back" onclick="nav('home')"><i class="fa-solid fa-house"></i></button>
+    </div>
+    <div id="taskList"></div>
+  </section>
+
+  <section id="teamPage" class="page hidden">
+    <div class="pageTitle">
+      <h2>My Team</h2>
+      <button class="back" onclick="nav('home')"><i class="fa-solid fa-house"></i></button>
+    </div>
+    <div class="teamcard">
+      <b>My Referral Code</b>
+      <div class="teamlink" id="teamRefLink"></div>
+      <button class="btn btn-main" style="width:100%;margin-top:10px" onclick="copyRef()">Copy Referral Link</button>
+    </div>
+    <div id="teamList"></div>
+  </section>
+
+  <section id="withdrawPage" class="page hidden">
+    <div class="pageTitle">
+      <h2>Withdraw</h2>
+      <button class="back" onclick="nav('home')"><i class="fa-solid fa-house"></i></button>
+    </div>
+    <div class="withdrawbox">
+      <b>Payment Method</b>
+      <div class="methods" style="margin-top:10px">
+        <button id="bk" class="method active" onclick="method('bKash')">bKash</button>
+        <button id="ng" class="method" onclick="method('Nagad')">Nagad</button>
+      </div>
+      <div class="form" style="margin-top:12px">
+        <input id="wNumber" class="input" inputmode="numeric" maxlength="11" placeholder="Receiver number">
+        <input id="wAmount" class="input" type="number" placeholder="Amount">
+      </div>
+      <div class="amounts" id="amounts" style="margin-top:10px"></div>
+      <p id="minNote" style="font-size:10px;color:#777;margin:10px 0"></p>
+      <button class="btn btn-main" style="width:100%" onclick="withdraw()">Request Withdrawal</button>
+    </div>
+    <div id="history"></div>
+  </section>
+
+  <section id="accountPage" class="page hidden">
+    <section class="profile">
+      <div class="profileTop">
+        <div id="bigAvatar" class="bigavatar">U</div>
+        <div>
+          <h2 id="accName">User</h2>
+          <p id="accPhone">01XXXXXXXXX</p>
+          <span id="uidText" class="uid">UID: —</span>
+        </div>
+      </div>
+
+      <div class="refbox">
+        <div>
+          <small>MY REFERRAL CODE</small>
+          <div id="accRef" class="refcode">USER0000</div>
+        </div>
+        <button class="copy" onclick="copyRef()">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+
+      <button class="edit" onclick="openProfile()">
+        <i class="fa-solid fa-user-pen"></i>&nbsp; EDIT PROFILE INFO
+      </button>
+
+      <div class="profileFoot">
+        <span><i class="fa-regular fa-calendar"></i> Joined: <b id="joined">—</b></span>
+        <span>● Active Now</span>
+      </div>
+    </section>
+
+    <main class="content">
+      <section class="section account-section">
+        <h3>ACCOUNT SUMMARY</h3>
+        <div class="summary">
+          <div class="sumcard">
+            <div class="sumicon"><i class="fa-solid fa-wallet"></i></div>
+            <h4>MAIN BALANCE</h4>
+            <strong>৳<span id="accountBalance">0.00</span></strong>
+          </div>
+
+          <div class="sumcard">
+            <div class="sumicon"><i class="fa-solid fa-users"></i></div>
+            <h4>TOTAL REFERRALS</h4>
+            <strong id="accountRefs">0</strong>
+          </div>
+
+          <div class="sumcard sumwide">
+            <div class="sumicon"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div>
+              <h4>TOTAL EARNINGS</h4>
+              <small>(Tasks + Referrals)</small>
+            </div>
+            <strong>৳<span id="accountTotal">0.00</span></strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section account-section">
+        <h3>ACCOUNT SERVICES</h3>
+        <div class="services">
+          <button class="service" onclick="nav('tasks')">
+            <i class="fa-solid fa-briefcase"></i><span>Tasks</span>
+          </button>
+          <button class="service" onclick="nav('withdraw')">
+            <i class="fa-solid fa-money-bill-transfer"></i><span>Withdraw</span>
+          </button>
+          <button class="service" onclick="nav('team')">
+            <i class="fa-solid fa-people-group"></i><span>My Team</span>
+          </button>
+          <button class="service" onclick="toast('Rank system coming soon')">
+            <i class="fa-solid fa-trophy"></i><span>Rank</span>
+          </button>
+          <button class="service" onclick="toast('Spin system coming soon')">
+            <i class="fa-solid fa-dharmachakra"></i><span>Spin</span>
+          </button>
+          <button class="service" onclick="nav('tasks')">
+            <i class="fa-solid fa-circle-play"></i><span>Video Ads</span>
+          </button>
+          <button class="service" onclick="openSupport()">
+            <i class="fa-solid fa-headset"></i><span>Support</span>
+          </button>
+          <button class="service" onclick="nav('home')">
+            <i class="fa-solid fa-house"></i><span>Home</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section account-section">
+        <h3>HISTORY &amp; RECORDS</h3>
+        <div class="history">
+          <button class="historyItem" onclick="toast('Task income history দেখানো হবে')">
+            <div class="historyIcon"><i class="fa-solid fa-chart-line"></i></div>
+            <div><b>Income History</b><small>View daily task earnings</small></div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </button>
+
+          <button class="historyItem" onclick="nav('withdraw')">
+            <div class="historyIcon" style="background:#ecfdf5;color:#2f8d46">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <div><b>Withdraw History</b><small>View your payout records</small></div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </button>
+
+          <button class="historyItem" onclick="nav('tasks')">
+            <div class="historyIcon" style="background:#fff7e6;color:#e59b00">
+              <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <div><b>Pending Status</b><small>Check unapproved tasks</small></div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </button>
+
+          <button class="historyItem" onclick="logout()">
+            <div class="historyIcon" style="background:#fef2f2;color:#dc2626">
+              <i class="fa-solid fa-power-off"></i>
+            </div>
+            <div><b>Secure Logout</b><small>Sign out from this device</small></div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </button>
+        </div>
+      </section>
+
+      <div style="height:18px"></div>
+    </main>
+  </section>
+
+  <nav class="bottom">
+    <button class="nav" data-p="tasks" onclick="nav('tasks')"><i class="fa-solid fa-briefcase"></i><span>TASKS</span></button>
+    <button class="nav" data-p="team" onclick="nav('team')"><i class="fa-solid fa-users"></i><span>TEAM</span></button>
+    <button class="nav home active" data-p="home" onclick="nav('home')"><span class="homebubble"><i class="fa-solid fa-house"></i></span><span>HOME</span></button>
+    <button class="nav" data-p="withdraw" onclick="nav('withdraw')"><i class="fa-solid fa-wallet"></i><span>WITHDRAW</span></button>
+    <button class="nav" data-p="account" onclick="nav('account')"><i class="fa-solid fa-user-gear"></i><span>ACCOUNT</span></button>
+  </nav>
+</div>
+
+<div id="welcomeModal" class="modal">
+  <div class="modalbox welcome">
+    <div class="gift"><i class="fa-solid fa-gift"></i></div>
+    <h2 id="welcomeTitle">অভিনন্দন! 🎉</h2>
+    <p id="welcomeText">আপনি নতুন সদস্য হিসেবে স্বাগতম।</p>
+    <button class="claim" onclick="claimWelcome()">৳ <span id="welcomeBonus">0</span> বোনাস গ্রহণ করুন</button>
+  </div>
+</div>
+
+<div id="noticeModal" class="modal">
+  <div class="modalbox notice">
+    <button class="closex" onclick="closeNotice()">×</button>
+    <h2 id="noticeTitle">আসসালামু আলাইকুম ❤️</h2>
+    <div id="noticeMsg" class="noticeMsg"></div>
+    <button class="noticeBtn" onclick="closeNotice()"><i class="fa-solid fa-circle-check"></i> বুঝতে পেরেছি</button>
+  </div>
+</div>
+
+<div id="profileModal" class="modal">
+  <div class="modalbox">
+    <button class="closex" onclick="closeM('profileModal')">×</button>
+    <h2 style="color:#c5312e;margin-bottom:14px">Edit Profile</h2>
+    <input id="editName" class="input" placeholder="নাম">
+    <button class="btn btn-main" style="width:100%;margin-top:10px" onclick="saveProfile()">Save</button>
+  </div>
+</div>
+
+<div id="passModal" class="modal">
+  <div class="modalbox">
+    <button class="closex" onclick="closeM('passModal')">×</button>
+    <h2 style="color:#c5312e;margin-bottom:14px">Change Password</h2>
+    <div class="form">
+      <input id="oldPass" class="input" type="password" placeholder="বর্তমান পাসওয়ার্ড">
+      <input id="newPass" class="input" type="password" placeholder="নতুন পাসওয়ার্ড">
+      <input id="newPass2" class="input" type="password" placeholder="নতুন পাসওয়ার্ড আবার দিন">
+      <button class="btn btn-main" onclick="changePass()">Update Password</button>
+    </div>
+  </div>
+</div>
+
+<div id="taskModal" class="modal">
+  <div class="modalbox">
+    <button class="closex" onclick="closeM('taskModal')">×</button>
+    <div id="taskModalBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+
+<script src="./js/ui-effects.js"></script>
+<script src="./js/firebase.js"></script>
+<script src="./js/core.js"></script>
+<script src="./js/auth.js"></script>
+<script src="./js/home.js"></script>
+<script src="./js/tasks.js"></script>
+<script src="./js/navigation.js"></script>
+<script src="./js/withdraw.js"></script>
+<script src="./js/team.js"></script>
+<script src="./js/account.js"></script>
+<script src="./js/init.js"></script>
+<script src="./js/pwa.js"></script>
+</body>
+</html>
